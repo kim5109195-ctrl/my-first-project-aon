@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Challenge FINAL</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            text-align: center;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .header .logo {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4a69bd;
+        }
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 1px solid #e0e6ed;
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #e6eaf2;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card h3 {
+            font-size: 1.5em;
+            margin: 0;
+            color: #2c3e50;
+        }
+        .card p {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        .card .difficulty {
+            font-size: 0.8em;
+            color: #fff;
+            background-color: #4a69bd;
+            padding: 5px 10px;
+            border-radius: 10px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .game-screen {
+            display: none;
+        }
+        /* Game Screen styles */
+        #problem { font-size: 3em; margin: 20px 0; font-weight: bold; color: #4a69bd; }
+        #answer-input { width: 150px; padding: 10px; font-size: 1.5em; text-align: center; border: 2px solid #ccc; border-radius: 5px; margin-top: 10px; }
+        .button { padding: 12px 25px; font-size: 1.2em; border: none; border-radius: 5px; cursor: pointer; margin: 5px; color: white; }
+        #submit-button { background-color: #2ecc71; }
+        #back-button { background-color: #95a5a6; }
+        #score-display, #status-display { font-size: 1.5em; margin-top: 20px; }
+        .mode-selection {
+            margin-bottom: 20px;
+        }
+        .mode-button {
+            padding: 8px 15px;
+            border: 1px solid #4a69bd;
+            border-radius: 5px;
+            background: none;
+            cursor: pointer;
+            color: #4a69bd;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+        .mode-button.active {
+            background-color: #4a69bd;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">Math Challenge</div>
+        </div>
+
+        <div id="dashboard-screen">
+            <h2>All Topics (4)</h2>
+            <div class="mode-selection">
+                <button class="mode-button" data-mode="practice">โหมดฝึกทำโจทย์</button>
+                <button class="mode-button active" data-mode="ai">โหมดแข่งกับ AI</button>
+            </div>
+            <div class="dashboard-container">
+                <div class="card" data-op="+" data-difficulty="easy">
+                    <div class="card-icon" style="background-color: #a4b0be; color: #2c3e50;">
+                        <span style="font-size: 2em;">+</span>
+                    </div>
+                    <h3>บวกเลข</h3>
+                    <p>ฝึกการบวกเลขอย่างรวดเร็ว</p>
+                    <div class="difficulty">ง่าย</div>
+                </div>
+                <div class="card" data-op="-" data-difficulty="easy">
+                    <div class="card-icon" style="background-color: #c8d6e5; color: #2c3e50;">
+                        <span style="font-size: 2em;">-</span>
+                    </div>
+                    <h3>ลบเลข</h3>
+                    <p>ฝึกการลบเลขอย่างรวดเร็ว</p>
+                    <div class="difficulty">ง่าย</div>
+                </div>
+                <div class="card" data-op="*" data-difficulty="medium">
+                    <div class="card-icon" style="background-color: #ff9900; color: #fff;">
+                        <span style="font-size: 2em;">*</span>
+                    </div>
+                    <h3>คูณเลข</h3>
+                    <p>ฝึกการคูณเลขอย่างรวดเร็ว</p>
+                    <div class="difficulty">ปานกลาง</div>
+                </div>
+                <div class="card" data-op="/" data-difficulty="medium">
+                    <div class="card-icon" style="background-color: #4a69bd; color: #fff;">
+                        <span style="font-size: 2em;">/</span>
+                    </div>
+                    <h3>หารเลข</h3>
+                    <p>ฝึกการหารเลขอย่างรวดเร็ว</p>
+                    <div class="difficulty">ปานกลาง</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="game-screen">
+            <p id="score-display"></p>
+            <p id="timer-display"></p>
+            <div id="problem"></div>
+            <input type="number" id="answer-input" placeholder="คำตอบ">
+            <button id="submit-button" class="button">ส่งคำตอบ</button>
+            <p id="status-display"></p>
+            <button id="back-button" class="button">กลับ</button>
+        </div>
+    </div>
+
+    <script>
+        const dashboardScreen = document.getElementById('dashboard-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const cards = document.querySelectorAll('.card');
+        const modeButtons = document.querySelectorAll('.mode-button');
+        const problemDiv = document.getElementById('problem');
+        const answerInput = document.getElementById('answer-input');
+        const submitButton = document.getElementById('submit-button');
+        const scoreDisplay = document.getElementById('score-display');
+        const statusDisplay = document.getElementById('status-display');
+        const backButton = document.getElementById('back-button');
+        const timerDisplay = document.getElementById('timer-display');
+
+        let currentOperator = '+';
+        let difficulty = 'easy';
+        let gameMode = 'ai';
+        let score = 0;
+        let aiScore = 0;
+        let answer = 0;
+        let timer = 10;
+        let timerId = null;
+
+        const difficultyLevels = {
+            easy: 10,
+            medium: 50,
+            hard: 100
+        };
+
+        function generateProblem() {
+            const maxNum = difficultyLevels[difficulty];
+            const num1 = Math.floor(Math.random() * maxNum) + 1;
+            const num2 = Math.floor(Math.random() * maxNum) + 1;
+            
+            if (currentOperator === '+') {
+                problemDiv.textContent = `${num1} ${currentOperator} ${num2}`;
+                answer = num1 + num2;
+            } else if (currentOperator === '-') {
+                const validNum1 = Math.max(num1, num2);
+                const validNum2 = Math.min(num1, num2);
+                problemDiv.textContent = `${validNum1} ${currentOperator} ${validNum2}`;
+                answer = validNum1 - validNum2;
+            } else if (currentOperator === '*') {
+                problemDiv.textContent = `${num1} ${currentOperator} ${num2}`;
+                answer = num1 * num2;
+            } else if (currentOperator === '/') {
+                const validNum1 = num1 * num2;
+                problemDiv.textContent = `${validNum1} ${currentOperator} ${num2}`;
+                answer = num1;
+            }
+        }
+
+        function startGame() {
+            dashboardScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            score = 0;
+            aiScore = 0;
+            updateScoreDisplay();
+            startRound();
+        }
+
+        function startRound() {
+            generateProblem();
+            answerInput.value = '';
+            answerInput.focus();
+            submitButton.disabled = false;
+            statusDisplay.textContent = '';
+            
+            if (gameMode === 'ai') {
+                timer = 10;
+                timerDisplay.textContent = `เวลา: ${timer}`;
+                clearInterval(timerId);
+                timerId = setInterval(() => {
+                    timer--;
+                    timerDisplay.textContent = `เวลา: ${timer}`;
+                    if (timer <= 0) {
+                        endRound('timeout');
+                    }
+                }, 1000);
+                runAI();
+            } else {
+                timerDisplay.textContent = '';
+            }
+        }
+        
+        function runAI() {
+            const aiDelay = Math.random() * 5000 + 1000;
+            setTimeout(() => {
+                if (!submitButton.disabled) {
+                    if (Math.random() > 0.2) {
+                        answerInput.value = answer;
+                        checkAnswer(true);
+                    } else {
+                        answerInput.value = answer + Math.floor(Math.random() * 5) - 2;
+                        checkAnswer(true);
+                    }
+                }
+            }, aiDelay);
+        }
+
+        function checkAnswer(isAI = false) {
+            const userAnswer = parseInt(answerInput.value);
+            if (userAnswer === answer) {
+                if (isAI) {
+                    aiScore++;
+                    statusDisplay.textContent = 'AI ตอบถูก!';
+                } else {
+                    score++;
+                    statusDisplay.textContent = 'ถูกต้อง!';
+                    statusDisplay.style.color = '#2ecc71';
+                }
+                updateScoreDisplay();
+                endRound('correct');
+            } else {
+                if (isAI) {
+                    statusDisplay.textContent = 'AI ตอบผิด!';
+                } else {
+                    statusDisplay.textContent = 'คำตอบผิด ลองอีกครั้ง';
+                    statusDisplay.style.color = '#e74c3c';
+                }
+                endRound('incorrect');
+            }
+        }
+
+        function endRound(status) {
+            submitButton.disabled = true;
+            if (gameMode === 'ai') {
+                clearInterval(timerId);
+                setTimeout(startRound, 2000);
+            } else {
+                setTimeout(startRound, 1000);
+            }
+        }
+
+        function updateScoreDisplay() {
+            if (gameMode === 'ai') {
+                scoreDisplay.textContent = `คะแนนของคุณ: ${score} | คะแนน AI: ${aiScore}`;
+            } else {
+                scoreDisplay.textContent = `คะแนน: ${score}`;
+            }
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                currentOperator = card.dataset.op;
+                difficulty = card.dataset.difficulty;
+                startGame();
+            });
+        });
+
+        modeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                gameMode = button.dataset.mode;
+                modeButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                updateScoreDisplay();
+            });
+        });
+
+        submitButton.addEventListener('click', () => {
+            if (!submitButton.disabled) {
+                checkAnswer(false);
+            }
+        });
+        
+        answerInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !submitButton.disabled) {
+                checkAnswer(false);
+            }
+        });
+        
+        backButton.addEventListener('click', () => {
+            dashboardScreen.style.display = 'block';
+            gameScreen.style.display = 'none';
+        });
+
+        document.querySelector('.mode-button[data-mode="ai"]').click();
+    </script>
+</body>
+</html>
